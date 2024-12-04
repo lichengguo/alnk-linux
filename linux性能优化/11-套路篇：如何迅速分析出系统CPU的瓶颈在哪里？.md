@@ -1,11 +1,8 @@
-<hr><hr><hr><br>
-
-
 ## CPU性能指标
 
 cpu常用性能指标
 
-![image-20211117172358372](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211117172358372.png)
+![1733289764588](images/1733289764588.png) 
 
 
 
@@ -20,7 +17,7 @@ cpu常用性能指标
 
 ```
 
-<br>
+
 
 #### 系统CPU使用率
 
@@ -30,7 +27,7 @@ cpu常用性能指标
 
 ```
 
-<br>
+
 
 #### 等待I/O的CPU使用率
 
@@ -41,7 +38,7 @@ iowait高，通常说明系统与硬件设备的I/O交互时间比较长
 
 ```
 
-<br>
+
 
 #### 软中断和硬中断的CPU使用率
 
@@ -52,7 +49,7 @@ iowait高，通常说明系统与硬件设备的I/O交互时间比较长
 
 ```
 
-<br>
+
 
 #### 窃取CPU使用率和客户CPU使用率
 
@@ -63,9 +60,7 @@ iowait高，通常说明系统与硬件设备的I/O交互时间比较长
 
 ```
 
-<br>
 
-<br>
 
 ### 平均负载
 
@@ -78,9 +73,7 @@ iowait高，通常说明系统与硬件设备的I/O交互时间比较长
 
 ```
 
-<br>
 
-<br>
 
 ### 进程上下文切换
 
@@ -94,9 +87,7 @@ iowait高，通常说明系统与硬件设备的I/O交互时间比较长
 
 ```
 
-<br>
 
-<br>
 
 ### CPU缓存命中率
 
@@ -117,13 +108,9 @@ CPU缓存的速度介于CPU和内存之间，缓存里存的是热点的内存�
 
 ```
 
-![image-20211117173915227](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211117173915227.png)
+![1733289795912](images/1733289795912.png) 
 
-<br>
 
-<br>
-
-<br>
 
 ## 性能分析工具
 
@@ -135,11 +122,9 @@ CPU缓存的速度介于CPU和内存之间，缓存里存的是热点的内存�
 根据不同的性能指标，对提供指标的性能工具进行分类和理解
 ```
 
-![image-20211119094433251](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211119094433251.png)
+![1733289814346](images/1733289814346.png) 
 
-<br>
 
-<br>
 
 ### 从工具出发
 
@@ -151,13 +136,9 @@ CPU缓存的速度介于CPU和内存之间，缓存里存的是热点的内存�
 这就需要对它们有足够的了解
 ```
 
-![image-20211119094626124](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211119094626124.png)
+![1733289829377](images/1733289829377.png)  
 
-<br>
 
-<br>
-
-<br>
 
 ## 如何迅速分析CPU的性能瓶颈
 
@@ -175,7 +156,7 @@ CPU缓存的速度介于CPU和内存之间，缓存里存的是热点的内存�
 为了缩小排查范围，通常会先运行几个支持指标较多的工具，如top、vmstat和pidstat
 ```
 
-![image-20211119095058830](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211119095058830.png)
+![1733289846731](images/1733289846731.png) 
 
 ```
 通过这张图可以发现，这三个命令，几乎包含了所有重要的CPU性能指标
@@ -203,7 +184,4 @@ top输出的平均负载升高，可以跟vmstat输出的运行状态和不可�
 当发现top输出的软中断CPU使用率升高时，可以查看/proc/softirqs文件中各种类型软中断的变化情况
 确定到底是哪种软中断出的问题
 比如，发现是网络接收中断导致的问题，那就可以继续用网络分析工具sar和tcpdump来分析
-
 ```
-
-<br>

@@ -1,4 +1,3 @@
-<hr><hr><hr><br>
 
 ## 前言
 
@@ -15,11 +14,7 @@ tcpdump和Wireshark就是最常用的网络抓包和分析工具，更是分析�
 
 因而在实际分析网络性能时，先用tcpdump抓包，后用Wireshark分析，也是一种常用的方法
 
-<br>
 
-<br>
-
-<br>
 
 ## 案例1
 
@@ -206,11 +201,7 @@ tcpdump和Wireshark就是最常用的网络抓包和分析工具，更是分析�
    
    ```
 
-   <br>
-
-   <br>
-
-   <br>
+   
 
 ## tcpdump
 
@@ -235,15 +226,11 @@ tcpdump展示了每个网络包的详细细节，这就要求，在使用前必�
 发现tcpdump提供了大量的选项以及各式各样的过滤表达式
 不过不要担心，只需要掌握一些常用选项和过滤表达式，就可以满足大部分场景的需要了
 
-![image-20211229113252393](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229113252393.png)
+![1733291293445](images/1733291293445.png) 
 
-![image-20211229113721648](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229113721648.png)
+![1733291306702](images/1733291306702.png)  
 
-<br>
 
-<br>
-
-<br>
 
 ## Wireshark
 
@@ -274,7 +261,7 @@ Wireshark也是最流行的一个网络分析工具，它最大的好处就是�
 
 3. 用Wireshark打开它
 
-   ![image-20211229115434173](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229115434173.png)
+   ![1733291323569](images/1733291323569.png)  
 
    从Wireshark的界面里，可以发现它不仅以更规整的格式，展示了各个网络包的头部信息
    还用了不同颜色，展示DNS和ICMP这两种不同的协议
@@ -283,7 +270,7 @@ Wireshark也是最流行的一个网络分析工具，它最大的好处就是�
    接着在网络包列表中选择某一个网络包后，在其下方的网络包详情中
    还可以看到，这个包在协议栈各层的详细信息
    比如以编号为5的PTR包为例
-   ![image-20211229115616699](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229115616699.png)
+   ![1733291338290](images/1733291338290.png) 
 
    可以看到IP层（Internet Protocol）的源地址和目的地址、
    传输层的UDP协议（User Datagram Protocol）、应用层的DNS协议（Domain Name System）的概要信息
@@ -291,9 +278,7 @@ Wireshark也是最流行的一个网络分析工具，它最大的好处就是�
    继续点击每层左边的箭头，就可以看到该层协议头的所有信息
    比如点击DNS后，就可以看到Transaction ID、Flags、Queries等DNS协议各个字段的数值以及含义
 
-   <br>
-
-   <br>
+   
 
 ## 案例2
 
@@ -339,16 +324,15 @@ Wireshark也是最流行的一个网络分析工具，它最大的好处就是�
 
 6. 使用Wireshark打开web.pcap后，可以在Wireshark看到如下的界面
 
-   ![image-20211229140357092](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229140357092.png)
+   ![1733291354089](images/1733291354089.png)  
 
    由于HTTP基于TCP ，所以最先看到的三个包，分别是 TCP 三次握手的包
    接下来，中间的才是HTTP请求和响应包，而最后的四个包，则是 TCP 连接断开时的四次挥手包
 
    从菜单栏中点击 Statistics -> Flow Graph，
    然后在弹出的界面中的Flow type选择TCP Flows，可以更清晰的看到整个过程中 TCP 流的执行过程
-   ![image-20211229140727188](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229140727188.png)
+   ![1733291365105](images/1733291365105.png) 
 
    这其实跟各种教程上讲到的，TCP三次握手和四次挥手很类似，作为对比， 通常看到的TCP三次握手和四次挥手的流程，基本是这样的
-   ![image-20211229140829397](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229140829397.png)
+   ![1733291379089](images/1733291379089.png)  
 
-​	<br>

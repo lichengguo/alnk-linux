@@ -1,4 +1,3 @@
-<hr><hr><hr><br>
 
 ## 前言
 
@@ -8,9 +7,7 @@
 
 文件系统则在磁盘的基础上，提供了一个用来管理文件的树状结构
 
-<br>
 
-<br>
 
 ## 索引节点和目录项
 
@@ -45,7 +42,7 @@
 
 目录项、索引节点以及文件数据的关系图
 
-![image-20211215144203610](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211215144203610.png)
+![1733290333237](images/1733290333237.png) 
 
 需要注意两点
 
@@ -57,9 +54,7 @@
    2. 索引节点区，用来存储索引节点
    3. 数据块区，则用来存储文件数据
 
-<br>
 
-<br>
 
 ## 虚拟文件系统
 
@@ -72,7 +67,7 @@ VFS定义了一组所有文件系统都支持的数据结构和标准接口
 而不需要再关心底层各种文件系统的实现细节
 
 Linux文件系统的架构图
-![image-20211215144918774](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211215144918774.png)
+![1733290347212](images/1733290347212.png)  
 
 在VFS的下方，Linux支持各种各样的文件系统，如Ext4、 XFS、NFS等等
 
@@ -90,9 +85,7 @@ Linux文件系统的架构图
 用第一类也就是基于磁盘的文件系统为例，在安装系统时，要先挂载一个根目录（/）
 在根目录下再把其他文件系统（比如其他的磁盘分区、/proc文件系统、/sys文件系统、NFS等）挂载进来
 
-<br>
 
-<br>
 
 ## 文件系统I/O
 
@@ -110,7 +103,7 @@ ssize_t read(int fd, void *buf, size_t count);
 ssize_t write(int fd, const void *buf, size_t count);
 ```
 
-<br>
+
 
 文件读写方式的各种差异，导致 I/O 的分类多种多样
 最常见的有缓冲与非缓冲I/O、 直接与非直接I/O、阻塞与非阻塞I/O、同步与异步I/O等
@@ -126,7 +119,7 @@ ssize_t write(int fd, const void *buf, size_t count);
    无论缓冲I/O还是非缓冲I/O，它们最终还是要经过系统调用来访问文件
    系统调用后，还会通过页缓存，来减少磁盘的I/O操作
 
-   <br>
+   
 
 2. 根据是否利用操作系统的页缓存，可以把文件I/O分为直接I/O与非直接I/O
 
@@ -138,7 +131,7 @@ ssize_t write(int fd, const void *buf, size_t count);
    不过要注意，直接I/O、非直接I/O，本质上还是和文件系统交互。
    如果是在数据库等场景中，还会看到跳过文件系统读写磁盘的情况，也就是我们通常所说的裸I/O
 
-   <br>
+   
 
 3. 根据应用程序是否阻塞自身运行，可以把文件I/O分为阻塞I/O和非阻塞 I/O
 
@@ -148,7 +141,7 @@ ssize_t write(int fd, const void *buf, size_t count);
    比方说，访问管道或者网络套接字时，设置O_NONBLOCK标志，就表示用非阻塞方式访问
    而如果不做任何设置，默认的就是阻塞访问
 
-   <br>
+   
 
 4. 根据是否等待响应结果，可以把文件I/O分为同步和异步I/O
 
@@ -163,9 +156,7 @@ ssize_t write(int fd, const void *buf, size_t count);
    再比如，在访问管道或者网络套接字时，设置了O_ASYNC选项后，相应的I/O就是异步I/O
    这样，内核会再通过SIGIO或者 SIGPOLL，来通知进程文件是否可读写
 
-   <br>
-
-   <br>
+   
 
 ## 性能观测
 
@@ -197,9 +188,7 @@ ssize_t write(int fd, const void *buf, size_t count);
 
 一般来说，删除这些小文件，或者把它们移动到索引节点充足的其他磁盘中，就可以解决这个问题
 
-<br>
 
-<br>
 
 ### 缓存
 
@@ -217,7 +206,7 @@ Cached:            82044 kB
 SReclaimable:     107908 kB
 ```
 
-<br>
+
 
 文件系统中的目录项和索引节点缓存，又该如何观察呢？
 
@@ -263,9 +252,7 @@ Active / Total Objects (% used)    : 376464 / 379920 (99.1%)
  
 ```
 
-<br>
 
-<br>
 
 ## 小结
 
@@ -277,5 +264,3 @@ VFS定义了一组所有文件系统都支持的数据结构和标准接口
 
 为了降低慢速磁盘对性能的影响
 文件系统又通过页缓存、目录项缓存以及索引节点缓存，缓和磁盘延迟对应用程序的影响
-
-<br>

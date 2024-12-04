@@ -1,4 +1,3 @@
-<hr><hr><hr><br>
 
 ## 引子
 
@@ -13,11 +12,7 @@
 所以，当发现系统的CPU使用率很高的时候，不一定能找到相对应的高CPU使用率的进程
 ```
 
-<br>
 
-<br>
-
-<br>
 
 ## 案例分析
 
@@ -33,7 +28,7 @@
 预先安装ab工具（yum install httpd-tools -y）
 ```
 
-<br>
+
 
 1.在服务端，第一个终端启动nginx和php应用
 
@@ -49,7 +44,7 @@ CONTAINER ID   IMAGE               COMMAND                  CREATED        STATU
 
 ```
 
-<br>
+
 
 2.在客户端，使用curl访问，出现it works证明环境搭建成功
 
@@ -58,7 +53,7 @@ CONTAINER ID   IMAGE               COMMAND                  CREATED        STATU
 It works!
 ```
 
-<br>
+
 
 3.在客户端，测试一下nginx的性能
 
@@ -75,7 +70,7 @@ Time per request:       676.413 [ms] (mean)
 
 ```
 
-<br>
+
 
 4.在客户端，将测试的并发请求数改成 5，同时把请求时长设置为10分钟，以便分析
 
@@ -83,7 +78,7 @@ Time per request:       676.413 [ms] (mean)
 [root@local_deploy_192-168-1-5 ~]# ab -c 5 -t 600 http://192.168.1.6:10000/
 ```
 
-<br>
+
 
 5.在服务端，第一个终端运行top命令，观察cpu的使用情况
 
@@ -110,7 +105,7 @@ Time per request:       676.413 [ms] (mean)
 
 ```
 
-<br>
+
 
 6.在服务端，第二个终端运行pidstat命令
 
@@ -150,7 +145,7 @@ Linux 3.10.0-1160.31.1.el7.x86_64 (local_sa_192-168-1-6) 	2021年11月11日 	_x8
 #返回去分析top的输出，看看能不能有新发现
 ```
 
-<br>
+
 
 7.在服务端，第一个终端运行top命令
 
@@ -223,7 +218,7 @@ root     12794  0.0  0.0 112724   956 pts/1    R+   10:49   0:00 grep --color=au
 
 ```
 
-<br>
+
 
 8.在服务端，第一个终端再次观察top命令
 
@@ -253,7 +248,7 @@ pstree
 
 ```
 
-<br>
+
 
 9.在服务端，第二个终端使用pstree命令
 
@@ -272,7 +267,7 @@ pstree
 # 找到父进程后，我们能进入app的内部分析了
 ```
 
-<br>
+
 
 10.在服务端，第二个终端
 
@@ -330,7 +325,7 @@ Server internal error: Array
 
 ```
 
-<br>
+
 
 11.在服务端，第三个终端
 
@@ -356,7 +351,7 @@ root@2e2f18f5ba75:/tmp# chown root.root perf.data
 root@2e2f18f5ba75:/tmp# perf_4.9 report
 ```
 
-![image-20211111110623342](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211111110623342.png)
+![1733289577196](images/1733289577196.png)  
 
 ```
 stress占了所有CPU时钟事件的71%，看来它的确就是CPU使用率升高的元凶了
@@ -368,11 +363,7 @@ stress占了所有CPU时钟事件的71%，看来它的确就是CPU使用率升�
 这时，就得继续排查，为什么被调用的命令，会导致CPU使用率升高或I/O升高等问题
 ```
 
-<br>
 
-<br>
-
-<br>
 
 ## execsnoop工具
 
@@ -411,11 +402,7 @@ Instrumenting sys_execve
 
 ```
 
-<br>
 
-<br>
-
-<br>
 
 ## 小结
 
@@ -426,5 +413,3 @@ Instrumenting sys_execve
 
 对于这类进程，我们可以用pstree或者execsnoop找到它们的父进程，再从父进程所在的应用入手，排查问题的根源
 ```
-
-<br>

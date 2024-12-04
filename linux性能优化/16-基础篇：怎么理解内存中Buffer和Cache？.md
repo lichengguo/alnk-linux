@@ -1,6 +1,3 @@
-<hr><hr><hr><br>
-
-
 ## free数据的来源
 
 ```
@@ -28,9 +25,7 @@ buff/cache
 Buffers是内核缓冲区用到的内存，对应的是/proc/meminfo中的Buffers值
 Cache是内核页缓存和Slab用到的内存，对应的是/proc/meminfo中的Cached与SReclaimable之和
 
-<br>
 
-<br>
 
 ## proc文件系统
 
@@ -70,9 +65,7 @@ SUnreclaim %lu (since Linux 2.6.19)
    那反过来说，它会不会也缓存从磁盘中读取的数据呢？
 2. Cache是对从文件读取数据的缓存，那么它是不是也会缓存写文件的数据呢？
 
-<br>
 
-<br>
 
 ## 案例
 
@@ -92,9 +85,7 @@ SUnreclaim %lu (since Linux 2.6.19)
 写入3表示清理文件页、目录项、Inodes等各种缓存。
 ```
 
-<br>
 
-<br>
 
 ### 场景 1：磁盘和文件写案例
 
@@ -119,7 +110,7 @@ SUnreclaim %lu (since Linux 2.6.19)
 
 ​      正常情况下，空闲系统中，这几个值在多次结果中一直保持不变
 
-<br>
+
 
 2. 到第二个终端执行dd命令，通过读取随机设备，生成一个500MB大小的文件
 
@@ -157,7 +148,7 @@ SUnreclaim %lu (since Linux 2.6.19)
 
    > Cache 对文件的写入会缓存
 
-   <br> 
+    
 
 #### 磁盘写的案例
 
@@ -192,16 +183,14 @@ procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
 写磁盘时（也就是bo大于0时），Buffer和Cache都在增长，但显然Buffer的增长快得多
 这说明，写磁盘用到了大量的Buffer。
 
-<br>
+
 
 #### 小结
 
 对比两个案例，可以知道，写文件时会用到Cache缓存数据，而写磁盘则会用到Buffer来缓存数据
 所以，虽然文档上只提到，Cache是文件读的缓存，但实际上，Cache也会缓存写文件时的数据
 
-<br>
 
-<br>
 
 ### 场景 2：磁盘和文件读案例
 
@@ -230,7 +219,7 @@ r b swpd free buff cache si so bi bo in cs us sy id wa st
 观察vmstat的输出，发现读取文件时（也就是 bi 大于 0 时），Buffer保持不变
 而Cache则在不停增长。这跟查到的定义“Cache 是对文件读的页缓存”是一致的
 
-<br>
+
 
 #### 磁盘读的案例
 
@@ -258,9 +247,7 @@ procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
 观察vmstat的输出，发现读磁盘时（也就是 bi 大于 0 时），Buffer和Cache都在增长，但显然Buffer的增长快很多
 这说明读磁盘时，数据缓存到了Buffer中
 
-<br>
 
-<br>
 
 ### 结论
 
@@ -270,9 +257,7 @@ procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
 
 **Buffer是对磁盘数据的缓存，而Cache是文件数据的缓存，它们既会用在读请求中，也会用在写请求中**
 
-<br>
 
-<br>
 
 ## 小结
 
@@ -280,5 +265,3 @@ Buffer 和 Cache 分别缓存磁盘和文件系统的读写数据
 
 1. 从写的角度来说，不仅可以优化磁盘和文件的写入，对应用程序也有好处，应用程序可以在数据真正落盘前，就返回去做其他工作
 2. 从读的角度来说，既可以加速读取那些需要频繁访问的数据，也降低了频繁 I/O 对磁盘的压力
-
-<br>

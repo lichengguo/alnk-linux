@@ -1,4 +1,3 @@
-<hr><hr><hr><br>
 
 ## NAT原理
 
@@ -37,18 +36,14 @@ NAPT是目前最流行的NAT类型，在Linux中配置的NAT也是这种类型
 3. 要访问的目的服务器baidu.com的地址为123.125.115.110
 
 那么SNAT和DNAT的过程，就如下图所示
-![image-20211230164552647](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211230164552647.png)
+![1733291587579](images/1733291587579.png)  
 
 1. 当服务器访问baidu.com时，NAT网关会把源地址
    从服务器的内网IP192.168.0.2替换成公网IP地址100.100.100.100，然后才发送给baidu.com
 2. 当baidu.com发回响应包时，NAT网关又会把目的地址
    从公网IP地址100.100.100.100替换成服务器内网IP192.168.0.2，然后再发送给内网中的服务器
 
-<br>
 
-<br>
-
-<br>
 
 ## iptables与NAT
 
@@ -59,7 +54,7 @@ Linux内核提供的Netfilter框架，允许对网络数据包进行修改（比
 其中iptables就是最常用的一种配置工具
 要掌握iptables的原理和使用方法
 最核心的就是弄清楚，网络数据包通过Netfilter时的工作流向，下面这张图就展示了这一过程
-![image-20211230164833601](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211230164833601.png)
+![1733291602423](images/1733291602423.png)  
 
 在这张图中，绿色背景的方框，表示表（table），用来管理链
 Linux支持4种表，包括filter(用于过滤)、nat(用于NAT)、mangle(用于修改分组数据)和raw(用于原始数据包)等
@@ -85,11 +80,7 @@ iptables的所有规则，就会放到这些表和链中，并按照图中顺序
 2. POSTROUTING，用于路由判断后所执行的规则，比如，对发送或转发的数据包进行SNAT或MASQUERADE
 3. OUTPUT，类似于PREROUTING，但只处理从本机发送出去的包
 
-<br>
 
-<br>
-
-<br>
 
 ## SNAT
 
@@ -110,11 +101,7 @@ SNAT需要在nat表的POSTROUTING链中配置，常用两种方式来配置它
    
    ```
 
-   <br>
-
-   <bR>
-
-   <br>
+   
 
 ## DNAT
 
@@ -126,11 +113,7 @@ $ iptables -t nat -A PREROUTING -d 100.100.100.100 -j DNAT --to-destination 192.
 
 ```
 
-<br>
 
-<br>
-
-<br>
 
 ## 双向地址转换
 
@@ -169,11 +152,7 @@ $ cat /etc/sysctl.conf | grep ip_forward
 net.ipv4.ip_forward=1
 ```
 
-<br>
 
-<br>
-
-<br>
 
 ## 小结
 
@@ -183,5 +162,3 @@ NAT技术能够重写IP数据包的源IP或目的IP，所以普遍用来解决�
 
 Linux中的NAT ，基于内核的连接跟踪模块实现
 所以，它维护每个连接状态的同时，也会带来很高的性能成本
-
-<br>

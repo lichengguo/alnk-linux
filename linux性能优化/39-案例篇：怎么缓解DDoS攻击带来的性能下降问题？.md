@@ -1,6 +1,3 @@
-<hr><hr><hr><br>
-
-
 ## DDoS简介
 
 DDoS的前身是DoS（Denail of Service）
@@ -28,11 +25,7 @@ DDoS（Distributed Denial of Service） 则是在DoS的基础上
 比如构造大量不同的域名来攻击DNS服务器，就会导致DNS服务器不停执行迭代查询，并更新缓存
 这会极大地消耗DNS服务器的资源，使DNS的响应变慢
 
-<br>
 
-<br>
-
-<br>
 
 ## 案例
 
@@ -46,7 +39,7 @@ DDoS（Distributed Denial of Service） 则是在DoS的基础上
    
    ```
 
-   ![image-20211229164829304](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229164829304.png)
+   ![1733291444447](images/1733291444447.png)  
 
    其中一台虚拟机运行Nginx ，用来模拟待分析的Web服务器
    而另外两台作为Web服务器的客户端，其中一台用作DoS攻击，而另一台则是正常的客户端
@@ -54,7 +47,7 @@ DDoS（Distributed Denial of Service） 则是在DoS的基础上
 
    > 由于案例只使用了一台机器作为攻击源，所以这里的攻击实际上还是传统的DoS ，而非DDoS
 
-   <br>
+   
 
 2. 在VM1，启动基本的nginx应用
 
@@ -100,7 +93,7 @@ DDoS（Distributed Denial of Service） 则是在DoS的基础上
    1. 如果现象不那么明显，那么尝试把参数里面的u10调小（比如调成 u1），或者加上–flood选项
    2. 如果VM1完全没有响应了，那么适当调大u10（比如调成 u30），否则后面就不能通过SSH操作VM1
 
-   <br>
+   
 
 6. VM3执行下面的命令，模拟正常客户端的连接
 
@@ -149,21 +142,21 @@ DDoS（Distributed Denial of Service） 则是在DoS的基础上
    ```
 
    如果用上一节讲过的Wireshark来观察，则可以更直观地看到SYN Flood的过程
-   ![image-20211229173640513](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229173640513.png)
-   实际上，SYN Flood正是互联网中最经典的DDoS攻击方式
-
+   ![1733291419139](images/1733291419139.png)  
+   
+实际上，SYN Flood正是互联网中最经典的DDoS攻击方式
+   
    1. 客户端构造大量的SYN包，请求建立TCP连接
-   2. 服务器收到包后，会向源IP发送SYN+ACK报文，并等待三次握手的最后一次ACK报文，直到超时
-
+2. 服务器收到包后，会向源IP发送SYN+ACK报文，并等待三次握手的最后一次ACK报文，直到超时
+   
    这种等待状态的TCP连接，通常也称为半开连接
-   由于连接表的大小有限，大量的半开连接就会导致连接表迅速占满，从而无法建立新的TCP连接
-
+由于连接表的大小有限，大量的半开连接就会导致连接表迅速占满，从而无法建立新的TCP连接
+   
    参考下面这张TCP状态图，能看到此时服务器端的TCP连接，会处于SYN_RECEIVED状态
-   ![image-20211229173808771](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211229173808771.png)
+   ![1733291407636](images/1733291407636.png)  
    这其实提示了查看TCP半开连接的方法，关键在于SYN_RECEIVED状态的连接
    可以使用netstat，来查看所有连接的状态
    不过要注意，SYN_REVEIVED的状态，通常被缩写为SYN_RECV
-   <br>
 
 9. VM1执行下面的命令
 
@@ -274,27 +267,23 @@ DDoS（Distributed Denial of Service） 则是在DoS的基础上
     
     ```
 
-    <br>
-
-    <br>
-
-    <br>
+    
 
     ## DDoS到底该怎么防御
 
     为什么不是解决DDoS ，而只是缓解呢？
-    而且今天案例中的方法，也只是让Nginx服务访问不再超时，但访问延迟还是比一开始时的2ms大得多
-
-    实际上，当DDoS报文到达服务器后，Linux提供的机制只能缓解，而无法彻底解决
+而且今天案例中的方法，也只是让Nginx服务访问不再超时，但访问延迟还是比一开始时的2ms大得多
+    
+实际上，当DDoS报文到达服务器后，Linux提供的机制只能缓解，而无法彻底解决
     即使像是SYN Flood这样的小包攻击，其巨大的PPS 
     也会导致Linux内核消耗大量资源，进而导致其他网络报文的处理缓慢
 
     虽然可以调整内核参数，缓解DDoS带来的性能问题，却也会像案例这样，无法彻底解决它
-
+    
     在之前的C10K、C100K 文章中，提到过Linux内核中冗长的协议栈，在PPS很大时，就是一个巨大的负担
-    对DDoS攻击来说，也是一样的道理
-
-    所以当时提到的C10M的方法，用到这里同样适合
+对DDoS攻击来说，也是一样的道理
+    
+所以当时提到的C10M的方法，用到这里同样适合
     比如可以基于XDP或者DPDK，构建DDoS方案，
     在内核网络协议栈前，或者跳过内核协议栈，来识别并丢弃DDoS报文，避免DDoS对系统其他资源的消耗
 
@@ -305,20 +294,16 @@ DDoS（Distributed Denial of Service） 则是在DoS的基础上
     既然DDoS这么难防御，这是不是说明， Linux服务器内部压根儿就不关注这一点
     而是全部交给专业的网络设备来处理呢？
     当然不是，因为DDoS并不一定是因为大流量或者大 PPS
-    有时候，慢速的请求也会带来巨大的性能下降（这种情况称为慢速DDoS）
-
+有时候，慢速的请求也会带来巨大的性能下降（这种情况称为慢速DDoS）
+    
     比如很多针对应用程序的攻击，都会伪装成正常用户来请求资源
     这种情况下，请求流量可能本身并不大，但响应流量却可能很大
     并且应用程序内部也很可能要耗费大量资源处理
 
     这时就需要应用程序考虑识别，并尽早拒绝掉这些恶意流量
     比如合理利用缓存、增加WAF（Web Application Firewall）、使用CDN等等
+    
 
-    <br>
-
-    <br>
-
-    <br>
 
 ## 小结
 
@@ -336,4 +321,3 @@ DDoS利用大量的伪造请求，使目标服务耗费大量资源，来处理�
 来增大服务器的抗攻击能力，降低 DDoS 对正常服务的影响
 而在应用程序中，可以利用各级缓存、 WAF、CDN等方式，缓解DDoS对应用程序的影响
 
-<br>

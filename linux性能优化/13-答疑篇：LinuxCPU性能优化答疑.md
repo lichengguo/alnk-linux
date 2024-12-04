@@ -1,6 +1,3 @@
-<hr><hr><hr><br>
-
-
 ## 问题1：性能工具版本太低，导致指标不全
 
 ```
@@ -15,9 +12,7 @@ pidstat输出里有一个%wait指标，代表进程等待CPU的时间百分比
 
 ```
 
-<br>
 
-<br>
 
 ## 问题2：使用stress命令，无法模拟iowait高的场景
 
@@ -40,9 +35,7 @@ stress-ng -i 1 --hdd 1 --timeout 600
 
 ```
 
-<br>
 
-<br>
 
 ## 问题3：无法模拟出RES中断的问题
 
@@ -86,9 +79,7 @@ top中 ，iowait%则表示等待I/O的CPU时间百分比
 
 ```
 
-<br>
 
-<br>
 
 ## 问题4：无法模拟出I/O性能瓶颈，以及I/O压力过大的问题
 
@@ -120,9 +111,7 @@ Reading data from disk /dev/sdb with buffer size 67108864 and count 20
 
 ```
 
-<br>
 
-<br>
 
 ## 问题5：性能工具（如vmstat）输出中，第一行数据跟其他行差别巨大
 
@@ -141,9 +130,7 @@ pling period of length delay. The process and memory reports are instantaneous i
 
 ```
 
-<br>
 
-<br>
 
 ## 问题6：使用perf工具时，看到的是16进制地址而不是函数名
 
@@ -179,13 +166,11 @@ perf_4.9 report
 
 ```
 
-<br>
 
-<br>
 
 ## 问题7：为什么perf的报告中，很多符号都不显示调用栈
 
-![image-20211119155820518](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211119155820518.png)
+![1733289934953](images/1733289934953.png) 
 
 ```
 [08-案例篇：系统中出现大量不可中断进程和僵尸进程怎么办?(下)]
@@ -209,9 +194,7 @@ perf report -g graph,0.3
 
 ```
 
-<br>
 
-<br>
 
 ## 问题8：怎么理解perf report报告
 
@@ -247,7 +230,4 @@ Children是这个符号调用的其他符号（可以理解为子函数，包括
 使用性能工具时，确实应该考虑工具本身对系统性能的影响
 perf 这种动态追踪工具，会给系统带来一定的性能损失
 vmstat、pidstat这些直接读取proc文件系统来获取指标的工具，不会带来性能损失
-
 ```
-
-<br>

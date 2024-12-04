@@ -1,4 +1,3 @@
-<hr><hr><hr><br>
 
 ## 磁盘性能指标
 
@@ -32,11 +31,7 @@ fio性能测试工具，用来测试磁盘的IOPS、吞吐量以及响应时间�
 用性能工具得到的这些指标，可以作为后续分析应用程序性能的依据
 一旦发生性能问题，就可以把它们作为磁盘性能的极限值，进而评估磁盘I/O的使用情况
 
-<br>
 
-<br>
-
-<br>
 
 ## 磁盘I/O观测
 
@@ -61,18 +56,14 @@ r_await、w_await 就是响应时间
 在观测指标时，可以结合请求的大小（rareq-sz和wareq-sz）一起分析
 ```
 
-![image-20211217111416909](https://alnk-blog-pictures.oss-cn-shenzhen.aliyuncs.com/blog-pictures/image-20211217111416909.png)
+![1733290444191](images/1733290444191.png)  
 
 从iostat并不能直接得到磁盘饱和度
 事实上，饱和度通常也没有其他简单的观测方法
 不过可以把观测到的，平均请求队列长度或者读写请求完成的等待时间
 跟基准测试的结果（比如通过 fio）进行对比，综合评估磁盘的饱和情况
 
-<br>
 
-<br>
-
-<br>
 
 ## 进程I/O观测
 
@@ -82,7 +73,7 @@ r_await、w_await 就是响应时间
 缺点在于，并不能知道具体是哪些进程在进行磁盘读写
 要观察进程的I/O情况，可以使用pidstat和iotop这两个工具
 
-<br>
+
 
 pidstat查看进程的I/O情况
 
@@ -103,7 +94,7 @@ pidstat查看进程的I/O情况
 块I/O延迟（iodelay），包括等待同步块I/O和换入块I/O结束的时间，单位是时钟周期
 ```
 
-<br>
+
 
 iotop根据I/O大小对进程排序
 
@@ -123,11 +114,7 @@ Actual DISK READ:	0.00 B/s | Actual DISK WRITE:       0.00 B/s
 每秒读磁盘的大小、每秒写磁盘的大小、换入和等待I/O的时钟百分比等
 ```
 
-<br>
 
-<br>
-
-<br>
 
 ## 小结
 
@@ -135,5 +122,3 @@ Actual DISK READ:	0.00 B/s | Actual DISK WRITE:       0.00 B/s
 
 可以用iostat获得磁盘的I/O情况，也可以用pidstat、iotop等观察进程的I/O情况
 不过在分析这些性能指标时，要注意结合读写比例、I/O类型以及I/O大小等，进行综合分析
-
-<br>
